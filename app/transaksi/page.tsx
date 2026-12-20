@@ -1,0 +1,2 @@
+import {AppShell,PageHeading} from "@/components/AppShell";
+export default function Page(){return <AppShell active="/transaksi"><PageHeading eyebrow="PAYMENT / HISTORY" title="Transaksi" description="Lihat dan telusuri seluruh aktivitas pembayaran."/><section className="form-card glass"><div className="empty-state"><div className="empty-icon">▤</div>Belum ada data transaksi.</div></section></AppShell>}
