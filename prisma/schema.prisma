@@ -1,0 +1,11 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Initial schema only. Add payment, merchant, API-key, and webhook models
+// after the payment-provider flows and security requirements are finalized.
