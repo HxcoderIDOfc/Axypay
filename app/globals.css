@@ -375,3 +375,14 @@ html:has(.landing), body:has(.landing){
   .landing{padding-top:66px!important}
   .landing-hero{padding-top:0!important}
 }
+
+
+/* Strong override: remove the remaining vertical offset under fixed navbar */
+.landing{padding-top:70px!important}
+.landing-hero{padding-top:0!important;margin-top:0!important;transform:translateY(-8px)}
+.landing-hero>div:first-child{padding-top:0!important;margin-top:0!important}
+.landing-hero h1{margin-top:0!important}
+@media(max-width:640px){
+  .landing{padding-top:54px!important}
+  .landing-hero{padding-top:0!important;transform:translateY(-8px)}
+}
