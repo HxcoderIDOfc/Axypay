@@ -342,30 +342,27 @@ html:has(.landing), body:has(.landing){
 }
 
 
-/* Real layered parallax: subtle depth follows mouse and touch without moving layout */
-.landing{--parallax-x:0;--parallax-y:0}
-.landing-glow{transform:translate3d(calc(var(--parallax-x) * -16px),calc(var(--parallax-y) * -12px),0);transition:transform .18s ease-out}
-.landing-hero .orbit-a{transform:translate3d(calc(var(--parallax-x) * 13px),calc(var(--parallax-y) * 11px),0) rotate(-18deg)}
-.landing-hero .orbit-b{transform:translate3d(calc(var(--parallax-x) * -18px),calc(var(--parallax-y) * -14px),0) rotate(38deg)}
-.landing-hero .preview-card{transform:perspective(1100px) rotateY(calc(-8deg + var(--parallax-x) * 3deg)) rotateX(calc(4deg - var(--parallax-y) * 2.5deg)) translate3d(calc(var(--parallax-x) * -5px),calc(var(--parallax-y) * -7px),0);transition:transform .16s ease-out}
-.landing-hero .float-a{transform:translate3d(calc(var(--parallax-x) * 19px),calc(var(--parallax-y) * 15px),0)}
-.landing-hero .float-b{transform:translate3d(calc(var(--parallax-x) * -15px),calc(var(--parallax-y) * -12px),0)}
-.landing-hero>div:first-child{transform:translate3d(calc(var(--parallax-x) * -3px),calc(var(--parallax-y) * -2px),0)}
-/* Fixed navbar occupies only its real height; hero starts immediately below it */
-.landing{padding-top:88px !important}
-.landing-hero{display:grid;align-items:start !important;min-height:0 !important;padding:0 10px 48px !important;margin:0 auto !important;gap:34px}
+/* Layered parallax using precomputed lengths for broad browser support */
+.landing{--glow-x:0px;--glow-y:0px;--orbit-a-x:0px;--orbit-a-y:0px;--orbit-b-x:0px;--orbit-b-y:0px;--preview-x:0px;--preview-y:0px;--preview-rx-value:4deg;--preview-ry: -8deg;--float-a-x:0px;--float-a-y:0px;--float-b-x:0px;--float-b-y:0px;--hero-x:0px;--hero-y:0px}
+.landing-glow{transform:translate3d(var(--glow-x),var(--glow-y),0);transition:transform .18s ease-out}
+.landing-hero .orbit-a{transform:translate3d(var(--orbit-a-x),var(--orbit-a-y),0) rotate(-18deg)}
+.landing-hero .orbit-b{transform:translate3d(var(--orbit-b-x),var(--orbit-b-y),0) rotate(38deg)}
+.landing-hero .preview-card{transform:perspective(1100px) rotateY(calc(-8deg + var(--preview-ry))) rotateX(var(--preview-rx-value)) translate3d(var(--preview-x),var(--preview-y),0);transition:transform .16s ease-out}
+.landing-hero .float-a{transform:translate3d(var(--float-a-x),var(--float-a-y),0)}
+.landing-hero .float-b{transform:translate3d(var(--float-b-x),var(--float-b-y),0)}
+.landing-hero>div:first-child{transform:translate3d(var(--hero-x),var(--hero-y),0)}
+/* Correct vertical alignment directly below fixed navbar */
+.landing{padding-top:88px!important}
+.landing-hero{display:grid;align-items:start!important;min-height:0!important;padding:0 10px 48px!important;margin:0 auto!important;gap:34px}
 .landing-hero>div:first-child{align-self:start!important;margin:0!important;padding:0!important}
 .landing-hero h1{margin:0 0 18px!important}
+.landing-hero>div:first-child,.landing-hero .preview-card{animation:none!important}
 @media(max-width:640px){
-  .landing{padding-top:72px!important}
-  .landing-hero{padding:0 5px 30px!important;gap:14px}
-  .landing-hero h1{margin:0 0 16px!important}
-  .landing-hero .preview-card{transform:perspective(900px) rotateY(calc(var(--parallax-x) * 2deg)) rotateX(calc(var(--parallax-y) * -1.5deg)) translate3d(0,calc(var(--parallax-y) * -4px),0)}
+ .landing{padding-top:72px!important}
+ .landing-hero{padding:0 5px 30px!important;gap:14px}
+ .landing-hero h1{margin:0 0 16px!important}
+ .landing-hero .preview-card{transform:perspective(900px) rotateY(var(--preview-ry)) rotateX(var(--preview-rx-value)) translate3d(0,var(--preview-y),0)}
 }
 @media(prefers-reduced-motion:reduce){
-  .landing-glow,.landing-hero .orbit-a,.landing-hero .orbit-b,.landing-hero .preview-card,.landing-hero .float-a,.landing-hero .float-b,.landing-hero>div:first-child{transform:none!important;transition:none!important}
+ .landing-glow,.landing-hero .orbit-a,.landing-hero .orbit-b,.landing-hero .preview-card,.landing-hero .float-a,.landing-hero .float-b,.landing-hero>div:first-child{transform:none!important;transition:none!important}
 }
-
-/* Let pointer-driven transforms own these layers instead of entrance/float keyframes */
-.landing-hero>div:first-child,.landing-hero .preview-card{animation:none!important}
-@media(max-width:640px){.landing-hero .preview-card{animation:none!important}}
