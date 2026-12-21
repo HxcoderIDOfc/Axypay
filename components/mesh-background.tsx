@@ -44,6 +44,13 @@ export default function MeshBackground() {
       pointer.x = event.clientX - rect.left;
       pointer.y = event.clientY - rect.top;
       pointer.active = true;
+      const landing = canvas.closest(".landing") as HTMLElement | null;
+      if (landing) {
+        const nx = (event.clientX / Math.max(window.innerWidth, 1) - 0.5) * 2;
+        const ny = (event.clientY / Math.max(window.innerHeight, 1) - 0.5) * 2;
+        landing.style.setProperty("--parallax-x", nx.toFixed(3));
+        landing.style.setProperty("--parallax-y", ny.toFixed(3));
+      }
       if (pointers.has(event.pointerId)) pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
       if (pointers.size === 2) {
         const [a, b] = [...pointers.values()];
