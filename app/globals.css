@@ -270,3 +270,15 @@ html:has(.landing), body:has(.landing){
   .landing-header{top:8px !important}
   .landing-actions .login-link{color:#fff !important}
 }
+
+
+/* Tighten hero directly beneath the fixed navigation */
+.landing{padding-top:84px !important}
+.landing-hero{
+  padding-top:0 !important;
+  margin-top:0 !important;
+}
+@media(max-width:640px){
+  .landing{padding-top:68px !important}
+  .landing-hero{padding-top:0 !important}
+}
