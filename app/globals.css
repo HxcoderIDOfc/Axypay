@@ -366,3 +366,12 @@ html:has(.landing), body:has(.landing){
 @media(prefers-reduced-motion:reduce){
  .landing-glow,.landing-hero .orbit-a,.landing-hero .orbit-b,.landing-hero .preview-card,.landing-hero .float-a,.landing-hero .float-b,.landing-hero>div:first-child{transform:none!important;transition:none!important}
 }
+
+
+/* Navbar-to-hero spacing: place the headline immediately under the fixed navbar */
+.landing{padding-top:82px!important}
+.landing-hero{padding-top:0!important;margin-top:0!important}
+@media(max-width:640px){
+  .landing{padding-top:66px!important}
+  .landing-hero{padding-top:0!important}
+}
