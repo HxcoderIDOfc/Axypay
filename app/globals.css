@@ -386,3 +386,44 @@ html:has(.landing), body:has(.landing){
   .landing{padding-top:54px!important}
   .landing-hero{padding-top:0!important;transform:translateY(-8px)}
 }
+
+
+/* Clean hero treatment: static mesh, no pointer parallax, floating QR scan */
+.landing{padding-top:70px!important}
+.landing-hero{padding:0 10px 42px!important;margin:0 auto!important;min-height:0!important;align-items:start!important;transform:none!important;gap:28px!important}
+.landing-hero>div:first-child{transform:none!important;margin:0!important;padding:0!important;align-self:start!important}
+.landing-hero h1{margin:0 0 18px!important}
+.landing-glow{transform:none!important}
+.landing-hero .orbit,.landing-hero .float-chip{display:none!important}
+.qr-hero-visual{min-height:390px!important;display:grid;place-items:center;position:relative}
+.qr-orbit{position:absolute;width:340px;height:340px;border:1px solid rgba(225,240,255,.2);border-radius:50%;box-shadow:0 0 70px rgba(194,222,255,.08),inset 0 0 50px rgba(194,222,255,.04)}
+.qr-float-card{width:min(310px,82%);position:relative;z-index:2;padding:17px 18px 14px;border-radius:23px!important;background:linear-gradient(145deg,rgba(244,249,255,.96),rgba(207,226,249,.92))!important;border:1px solid rgba(255,255,255,.9)!important;box-shadow:0 28px 70px rgba(7,23,43,.34),inset 0 1px 0 #fff!important;color:#183653!important;animation:qr-float 4s ease-in-out infinite}
+.qr-card-head,.qr-card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.qr-card-head span{font-size:9px;font-weight:800;letter-spacing:1.3px;color:#496681}
+.qr-card-head span i,.qr-tag-bottom i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#25b887;box-shadow:0 0 10px #25b887;margin-right:6px}
+.qr-card-head>b{font-size:10px;letter-spacing:1.5px;color:#284b70}
+.qr-code-wrap{width:210px;height:210px;max-width:100%;margin:16px auto 13px;position:relative;padding:0;border-radius:12px;overflow:hidden;box-shadow:0 8px 24px rgba(20,51,82,.12)}
+.qr-code-art{display:block;width:100%;height:100%}
+.qr-scan-line{position:absolute;left:5%;right:5%;height:2px;top:7%;background:#1aa8ff;box-shadow:0 0 8px 2px rgba(26,168,255,.8),0 0 20px rgba(26,168,255,.55);animation:qr-scan 2.8s ease-in-out infinite}
+.qr-card-foot{border-top:1px solid rgba(35,69,102,.14);padding-top:12px}
+.qr-card-foot span{font-size:10px;color:#4c6783}
+.qr-card-foot b{font-size:8px;letter-spacing:.8px;color:#15966e}
+.qr-float-tag{position:absolute;z-index:3;padding:11px 14px;border:1px solid rgba(244,250,255,.5);border-radius:13px;background:linear-gradient(145deg,#3d6389,#274666);color:#f4f8ff;box-shadow:0 13px 32px rgba(9,29,51,.26);font-size:10px;font-weight:700;animation:qr-float 4s ease-in-out infinite}
+.qr-tag-top{top:32px;right:0;animation-delay:-1.2s}
+.qr-tag-bottom{bottom:35px;left:0;animation-delay:-2.2s}
+@keyframes qr-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+@keyframes qr-scan{0%,100%{top:7%;opacity:.4}50%{top:91%;opacity:1}}
+.mesh-background{pointer-events:none!important}
+@media(max-width:900px){.landing-hero{padding-top:0!important;gap:18px!important}.qr-hero-visual{min-height:340px!important}.qr-orbit{width:300px;height:300px}}
+@media(max-width:640px){
+ .landing{padding-top:54px!important}
+ .landing-hero{padding:0 5px 28px!important;gap:8px!important}
+ .landing-hero h1{margin:0 0 15px!important}
+ .qr-hero-visual{min-height:290px!important}
+ .qr-float-card{width:min(270px,78%);padding:14px 15px 12px}
+ .qr-code-wrap{width:185px;height:185px;margin:13px auto 11px}
+ .qr-orbit{width:255px;height:255px}
+ .qr-tag-top{top:13px;right:0}
+ .qr-tag-bottom{bottom:14px;left:0}
+}
+@media(prefers-reduced-motion:reduce){.qr-float-card,.qr-float-tag,.qr-scan-line{animation:none!important}}
