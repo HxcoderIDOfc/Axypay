@@ -9,8 +9,8 @@ export function AppShell({children,active}:{children:React.ReactNode;active:stri
   <div className="nav-label">MENU UTAMA</div><nav>{menu.map(([label,href,icon])=><Link key={href} href={href} className={active===href?"nav-link active":"nav-link"}><span className="nav-icon">{icon}</span>{label}{href==="/qris"&&<span className="nav-plus">+</span>}</Link>)}</nav>
   <div className="sidebar-bottom"><div className="secure-dot"/> Sistem terenkripsi <span className="version">v0.1.0</span></div>
  </aside>
- <main className="main-area"><header className="topbar glass"><div><span className="crumb">AxyPay</span><span className="crumb-sep">/</span><b>{menu.find(x=>x[1]===active)?.[0]||"Dashboard"}</b></div><div className="top-actions"><span className="live-pill"><i/> Sistem aktif</span><div className="avatar">AX</div></div></header>
- <div className="content">{children}<footer className="page-footer">© {new Date().getFullYear()} Axynera · AxyPay <span>Secure payment infrastructure</span></footer></div></main>
+ <main className="main-area"><header className="topbar glass"><div><span className="crumb">Axypay</span><span className="crumb-sep">/</span><b>{menu.find(x=>x[1]===active)?.[0]||"Dashboard"}</b></div><div className="top-actions"><span className="live-pill"><i/> Sistem aktif</span><div className="avatar">AX</div></div></header>
+ <div className="content">{children}<footer className="page-footer">© {new Date().getFullYear()} Axynera · Axypay <span>Secure payment infrastructure</span></footer></div></main>
  <nav className="mobile-nav">{menu.slice(0,5).map(([label,href,icon])=><Link key={href} href={href} className={active===href?"mobile-active":""}><span>{icon}</span><small>{label}</small></Link>)}</nav>
  </div>
 }
