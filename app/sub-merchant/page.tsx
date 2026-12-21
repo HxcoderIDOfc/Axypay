@@ -40,8 +40,8 @@ export default function SubMerchantPage(){
   <PageHeading eyebrow="BUSINESS / SUB MERCHANT" title="Sub Merchant" description="Daftarkan nama toko atau brand yang akan digunakan saat membuat QRIS."/>
   <div className="submerchant-layout">
    <section className="surface glass submerchant-card">
-    <div className="qris-heading"><span>♙</span><div><h2>Daftarkan toko</h2><p>Contoh format nama: AxyPay - AxyneraStore.</p></div></div>
-    <div className="form-row"><label htmlFor="sub-name">Nama sub merchant</label><input id="sub-name" value={name} onChange={event=>{setName(event.target.value);setError("");}} onKeyDown={event=>{if(event.key==="Enter")add();}} placeholder="Contoh: AxyPay - AxyneraStore"/></div>
+    <div className="qris-heading"><span>♙</span><div><h2>Daftarkan toko</h2><p>Masukkan nama toko atau brand yang ingin didaftarkan.</p></div></div>
+    <div className="form-row"><label htmlFor="sub-name">Nama sub merchant</label><input id="sub-name" value={name} onChange={event=>{setName(event.target.value);setError("");}} onKeyDown={event=>{if(event.key==="Enter")add();}} placeholder="Masukkan nama toko"/></div>
     <button className="primary-btn" type="button" onClick={add} disabled={!ready||!name.trim()}>+ Tambahkan toko</button>
     {error&&<div className="submerchant-error" role="alert">{error}</div>}
     <div className="submerchant-note">Nama yang didaftarkan akan muncul sebagai pilihan pada form Buat QRIS.</div>
