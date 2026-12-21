@@ -11,7 +11,7 @@ export function AppShell({children,active}:{children:React.ReactNode;active:stri
  </aside>
  <main className="main-area"><header className="topbar glass"><div><span className="crumb">Axypay</span><span className="crumb-sep">/</span><b>{menu.find(x=>x[1]===active)?.[0]||"Dashboard"}</b></div><div className="top-actions"><span className="live-pill"><i/> Sistem aktif</span><div className="avatar">AX</div></div></header>
  <div className="content">{children}<footer className="page-footer">© {new Date().getFullYear()} Axynera · Axypay <span>Secure payment infrastructure</span></footer></div></main>
- <nav className="mobile-nav">{menu.slice(0,5).map(([label,href,icon])=><Link key={href} href={href} className={active===href?"mobile-active":""}><span>{icon}</span><small>{label}</small></Link>)}</nav>
+ <nav className="mobile-nav">{menu.slice(0,6).map(([label,href,icon])=><Link key={href} href={href} className={active===href?"mobile-active":""}><span>{icon}</span><small>{label}</small></Link>)}</nav>
  </div>
 }
 export function PageHeading({eyebrow,title,description,action}:{eyebrow:string;title:string;description:string;action?:React.ReactNode}){return <div className="page-heading"><div><div className="eyebrow">{eyebrow}</div><h1>{title}</h1><p>{description}</p></div>{action}</div>}
