@@ -211,3 +211,28 @@ html:has(.landing), body:has(.landing){
   .landing-nav{gap:12px}
   .landing-actions{gap:10px}
 }
+
+
+/* Landing navbar: fixed to viewport, independent from document scroll */
+.landing-header{
+  position:fixed !important;
+  top:12px !important;
+  left:50% !important;
+  right:auto !important;
+  transform:translateX(-50%);
+  width:calc(100% - clamp(28px,10vw,144px));
+  max-width:1380px;
+  z-index:100 !important;
+  margin:0 !important;
+}
+.landing{
+  padding-top:100px;
+}
+@media(max-width:640px){
+  .landing-header{
+    top:8px !important;
+    width:calc(100% - 24px);
+    min-height:58px;
+  }
+  .landing{padding-top:82px}
+}
