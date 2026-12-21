@@ -186,3 +186,28 @@ a{color:inherit;text-decoration:none}.app-bg{min-height:100vh;display:flex;posit
   .landing-trust{padding:14px 5px}
   .landing-footer{padding:18px 0}
 }
+
+
+/* Keep landing navigation pinned while scrolling the page */
+.landing-header{
+  position:sticky;
+  top:12px;
+  z-index:50;
+  isolation:isolate;
+}
+html:has(.landing), body:has(.landing){
+  overscroll-behavior-y:none;
+}
+.landing{
+  min-height:100svh;
+  overflow-x:clip;
+}
+@media(max-width:640px){
+  .landing-header{
+    top:8px;
+    min-height:60px;
+    padding-inline:14px;
+  }
+  .landing-nav{gap:12px}
+  .landing-actions{gap:10px}
+}
