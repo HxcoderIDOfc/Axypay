@@ -427,3 +427,17 @@ html:has(.landing), body:has(.landing){
  .qr-tag-bottom{bottom:14px;left:0}
 }
 @media(prefers-reduced-motion:reduce){.qr-float-card,.qr-float-tag,.qr-scan-line{animation:none!important}}
+
+
+/* Restore Axynera-style dark black landing background */
+.landing{
+ background:
+  radial-gradient(ellipse at 50% -18%,rgba(35,66,112,.26),transparent 46%),
+  radial-gradient(ellipse at 92% 48%,rgba(22,49,83,.13),transparent 36%),
+  linear-gradient(180deg,#05070c 0%,#070a11 58%,#05070c 100%)!important;
+ color:#f5f7fc!important;
+}
+html:has(.landing),body:has(.landing){background:#05070c!important}
+.landing-glow{background:#3978d5!important;opacity:.075!important;filter:blur(130px)!important}
+.mesh-background{opacity:.42!important}
+.landing-header{background:rgba(12,17,27,.72)!important;border-color:rgba(210,225,248,.13)!important}
