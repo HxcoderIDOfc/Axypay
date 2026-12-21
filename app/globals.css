@@ -69,3 +69,13 @@ a{color:inherit;text-decoration:none}.app-bg{min-height:100vh;display:flex;posit
  .sidebar .nav-link{padding:8px 9px;gap:8px;font-size:12px;min-height:36px}
  .sidebar .brand{padding-bottom:18px}
 }
+
+
+/* Tighter dashboard spacing and clearer Sub Merchant feedback */
+.sidebar nav{gap:2px}
+.sidebar .nav-link{min-height:35px;padding:7px 10px;gap:9px}
+.sidebar .brand{padding-bottom:17px}
+.sidebar .nav-label{padding-bottom:7px}
+.dashboard-submerchant{margin-top:12px}
+.submerchant-error{margin-top:12px;padding:10px 12px;border:1px solid #ff9b9b45;border-radius:10px;background:#ff777710;color:#ffc0c0;font-size:11px;line-height:1.6}
+@media(max-width:900px){.sidebar .nav-link{min-height:33px;padding:7px 9px}}
