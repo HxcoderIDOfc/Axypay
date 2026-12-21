@@ -7,7 +7,9 @@ const integrations=[
  {name:"Discord",tag:"BOT",icon:"◈",desc:"Kirim notifikasi transaksi dan status pembayaran ke server Discord.",detail:"Menggunakan Discord bot atau webhook."},
  {name:"Telegram",tag:"BOT",icon:"➤",desc:"Terima notifikasi pembayaran, penarikan, dan aktivitas merchant.",detail:"Menggunakan Telegram Bot Token."},
  {name:"Webhook",tag:"DEVELOPER",icon:"⌁",desc:"Kirim event pembayaran dan penarikan ke server milikmu.",detail:"Endpoint webhook dan secret signature."},
- {name:"REST API",tag:"DEVELOPER",icon:"⌘",desc:"Integrasikan Axypay dengan website, aplikasi, atau sistem kasir.",detail:"API key dan dokumentasi integrasi."},\n {name:"Email",tag:"NOTIFICATION",icon:"✉",desc:"Kirim pemberitahuan pembayaran dan penarikan melalui email.",detail:"Alamat email penerima dan konfigurasi SMTP/provider email."},\n {name:"Google Sheets",tag:"AUTOMATION",icon:"▦",desc:"Sinkronkan catatan transaksi ke spreadsheet untuk laporan.",detail:"Memerlukan otorisasi Google dan backend sinkronisasi."}
+ {name:"REST API",tag:"DEVELOPER",icon:"⌘",desc:"Integrasikan Axypay dengan website, aplikasi, atau sistem kasir.",detail:"API key dan dokumentasi integrasi."},
+ {name:"Email",tag:"NOTIFICATION",icon:"✉",desc:"Kirim pemberitahuan pembayaran dan penarikan melalui email.",detail:"Alamat email penerima dan konfigurasi SMTP/provider email."},
+ {name:"Google Sheets",tag:"AUTOMATION",icon:"▦",desc:"Sinkronkan catatan transaksi ke spreadsheet untuk laporan.",detail:"Memerlukan otorisasi Google dan backend sinkronisasi."}
 ];
 export default function KoneksiPage(){
  const [expanded,setExpanded]=useState<string|null>(null);
