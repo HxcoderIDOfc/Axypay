@@ -48,8 +48,23 @@ export default function MeshBackground() {
       if (landing) {
         const nx = (event.clientX / Math.max(window.innerWidth, 1) - 0.5) * 2;
         const ny = (event.clientY / Math.max(window.innerHeight, 1) - 0.5) * 2;
-        landing.style.setProperty("--parallax-x", nx.toFixed(3));
-        landing.style.setProperty("--parallax-y", ny.toFixed(3));
+        landing.style.setProperty("--glow-x", ((nx) * -16).toFixed(2) + "px");
+        landing.style.setProperty("--glow-y", ((nx) * -12).toFixed(2) + "px");
+        landing.style.setProperty("--orbit-a-x", ((nx) * 13).toFixed(2) + "px");
+        landing.style.setProperty("--orbit-a-y", ((nx) * 11).toFixed(2) + "px");
+        landing.style.setProperty("--orbit-b-x", ((nx) * -18).toFixed(2) + "px");
+        landing.style.setProperty("--orbit-b-y", ((nx) * -14).toFixed(2) + "px");
+        landing.style.setProperty("--preview-x", ((nx) * -5).toFixed(2) + "px");
+        landing.style.setProperty("--preview-y", ((nx) * -7).toFixed(2) + "px");
+        landing.style.setProperty("--preview-ry", ((nx) * 3).toFixed(2) + "deg");
+        landing.style.setProperty("--preview-rx", ((nx) * -2.5).toFixed(2) + "deg");
+        landing.style.setProperty("--float-a-x", ((nx) * 19).toFixed(2) + "px");
+        landing.style.setProperty("--float-a-y", ((nx) * 15).toFixed(2) + "px");
+        landing.style.setProperty("--float-b-x", ((nx) * -15).toFixed(2) + "px");
+        landing.style.setProperty("--float-b-y", ((nx) * -12).toFixed(2) + "px");
+        landing.style.setProperty("--hero-x", ((nx) * -3).toFixed(2) + "px");
+        landing.style.setProperty("--hero-y", ((nx) * -2).toFixed(2) + "px");
+        landing.style.setProperty("--preview-rx-value", (ny * -2.5).toFixed(2) + "deg");
       }
       if (pointers.has(event.pointerId)) pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
       if (pointers.size === 2) {
