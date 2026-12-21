@@ -365,3 +365,7 @@ html:has(.landing), body:has(.landing){
 @media(prefers-reduced-motion:reduce){
   .landing-glow,.landing-hero .orbit-a,.landing-hero .orbit-b,.landing-hero .preview-card,.landing-hero .float-a,.landing-hero .float-b,.landing-hero>div:first-child{transform:none!important;transition:none!important}
 }
+
+/* Let pointer-driven transforms own these layers instead of entrance/float keyframes */
+.landing-hero>div:first-child,.landing-hero .preview-card{animation:none!important}
+@media(max-width:640px){.landing-hero .preview-card{animation:none!important}}
