@@ -1,6 +1,6 @@
 import Link from "next/link";
 const menu = [
-  ["Dashboard","/dashboard","▦"],["Sub Merchant","/sub-merchant","♙"],["Buat QRIS","/qris","▣"],["Penarikan","/penarikan","↗"],["Koneksi","/koneksi","⌁"],["Webhook","/webhook","⌁"],["Transaksi","/transaksi","◷"],["API Key","/api-key","⌘"],["Pengaturan","/pengaturan","⚙"]
+  ["Dashboard","/dashboard","▦"],["Sub Merchant","/sub-merchant","♙"],["Buat QRIS","/qris","▣"],["Penarikan","/penarikan","↗"],["Koneksi","/koneksi","⌁"],["GoPay Connector","/gopay-connector","◉"],["Webhook","/webhook","⌁"],["Transaksi","/transaksi","◷"],["API Key","/api-key","⌘"],["Pengaturan","/pengaturan","⚙"]
 ];
 export function AppShell({children,active}:{children:React.ReactNode;active:string}) {
  return <div className="app-bg"><div className="ambient ambient-one"/><div className="ambient ambient-two"/>
