@@ -60,32 +60,34 @@ class MainActivity : Activity() {
         label("Package ID GoPay Merchant")
         val packageId = field("Isi package ID aplikasi merchant yang terpasang", "packageId")
 
-        val save = Button(this).apply {
-            text = "Simpan konfigurasi"
-            setOnClickListener {
-                prefs.edit()
-                    .putString("endpoint", endpoint.text.toString().trim())
-                    .putString("token", token.text.toString().trim())
-                    .putString("packageId", packageId.text.toString().trim())
-                    .apply()
-                status.text = "Konfigurasi tersimpan di penyimpanan privat aplikasi."
-            }
-        }
-        root.addView(save)
-
-        val access = Button(this).apply {
-            text = "Aktifkan akses notifikasi"
-            setOnClickListener { startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)) }
-        }
-        root.addView(access)
-
         val status = TextView(this).apply {
             text = "Pastikan token dan package ID sudah benar. Jangan bagikan token kepada siapa pun."
             textSize = 13f
             setPadding(0, 18, 0, 0)
         }
-        root.addView(status)
 
+        root.addView(Button(this).apply {
+            text = "Simpan konfigurasi"
+            setOnClickListener {
+                val endpointValue = endpoint.text.toString().trim()
+                if (!endpointValue.startsWith("https://")) {
+                    status.text = "Endpoint wajib menggunakan HTTPS."
+                    return@setOnClickListener
+                }
+                prefs.edit()
+                    .putString("endpoint", endpointValue)
+                    .putString("token", token.text.toString().trim())
+                    .putString("packageId", packageId.text.toString().trim())
+                    .apply()
+                status.text = "Konfigurasi tersimpan di penyimpanan privat aplikasi."
+            }
+        })
+
+        root.addView(Button(this).apply {
+            text = "Aktifkan akses notifikasi"
+            setOnClickListener { startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)) }
+        })
+        root.addView(status)
         setContentView(root)
     }
 }
