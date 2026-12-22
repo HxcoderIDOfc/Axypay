@@ -32,7 +32,7 @@ class GoPayNotificationListener : NotificationListenerService() {
         ).filter { it.isNotBlank() }.distinct().joinToString(" ")
 
         val combined = "$title $text"
-        if (!Regex("(?i)(diterima|masuk|berhasil|pembayaran|payment|received)").containsMatchIn(combined)) return
+        if (!Regex("(?i)(diterima|menerima|uang\\s+masuk|payment\\s+received|received|masuk)").containsMatchIn(combined)) return
 
         val amountText = Regex("(?i)(?:Rp\\s*|IDR\\s*)([0-9][0-9.\\s,]*)").find(combined)?.groupValues?.get(1) ?: return
         val amount = amountText.replace(".", "").replace(",", "").replace(" ", "").toLongOrNull() ?: return
