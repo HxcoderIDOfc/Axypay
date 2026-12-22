@@ -22,7 +22,7 @@ class GoPayNotificationListener : NotificationListenerService() {
         val token = prefs.getString("token", "").orEmpty()
 
         if (allowedPackage.isBlank() || sbn.packageName != allowedPackage) return
-        if (endpoint.isBlank() || token.isBlank()) return
+        if (endpoint.isBlank() || token.isBlank() || !endpoint.startsWith("https://")) return
 
         val extras = sbn.notification.extras
         val title = extras.getCharSequence("android.title")?.toString().orEmpty()
@@ -45,8 +45,9 @@ class GoPayNotificationListener : NotificationListenerService() {
         }.format(Date(sbn.postTime))
 
         executor.execute {
+            var connection: HttpURLConnection? = null
             try {
-                val connection = (URL(endpoint).openConnection() as HttpURLConnection).apply {
+                connection = (URL(endpoint).openConnection() as HttpURLConnection).apply {
                     requestMethod = "POST"
                     connectTimeout = 8000
                     readTimeout = 8000
@@ -63,10 +64,15 @@ class GoPayNotificationListener : NotificationListenerService() {
                     .toString()
 
                 connection.outputStream.use { it.write(payload.toByteArray(Charsets.UTF_8)) }
-                connection.inputStream.use { it.readBytes() }
-                connection.disconnect()
+                if (connection.responseCode in 200..299) {
+                    connection.inputStream?.close()
+                } else {
+                    connection.errorStream?.close()
+                }
             } catch (_: Exception) {
                 // Best-effort delivery. The notification is not treated as verified payment.
+            } finally {
+                connection?.disconnect()
             }
         }
     }
