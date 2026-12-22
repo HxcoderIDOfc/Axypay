@@ -15,6 +15,26 @@ function jsonError(message: string, status: number) {
   return NextResponse.json({ ok: false, error: message }, { status });
 }
 
+export async function GET(request: NextRequest) {
+  const expectedToken = process.env.GOPAY_CONNECTOR_TOKEN;
+  if (!expectedToken) return jsonError("Connector belum dikonfigurasi di server.", 503);
+  const authorization = request.headers.get("authorization") ?? "";
+  const suppliedToken = authorization.startsWith("Bearer ") ? authorization.slice(7) : "";
+  if (!suppliedToken || !safeEqual(suppliedToken, expectedToken)) return jsonError("Unauthorized.", 401);
+
+  try {
+    const events = await prisma.goPayNotification.findMany({
+      orderBy: { createdAt: "desc" },
+      take: 30,
+      select: { eventId: true, amount: true, currency: true, detectedAt: true, createdAt: true, whatsappStatus: true },
+    });
+    return NextResponse.json({ ok: true, events });
+  } catch (error) {
+    console.error("GoPay connector dashboard error:", error);
+    return jsonError("Gagal mengambil notifikasi.", 500);
+  }
+}
+
 export async function POST(request: NextRequest) {
   const expectedToken = process.env.GOPAY_CONNECTOR_TOKEN;
   if (!expectedToken) return jsonError("Connector belum dikonfigurasi di server.", 503);
