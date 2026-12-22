@@ -7,5 +7,16 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-// Initial schema only. Add payment, merchant, API-key, and webhook models
-// after the payment-provider flows and security requirements are finalized.
+model GoPayNotification {
+  id             String   @id @default(cuid())
+  eventId        String   @unique
+  amount         Int
+  currency       String   @default("IDR")
+  sourcePackage  String
+  detectedAt     DateTime
+  whatsappStatus String   @default("NOT_CONFIGURED")
+  createdAt      DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([detectedAt])
+}
