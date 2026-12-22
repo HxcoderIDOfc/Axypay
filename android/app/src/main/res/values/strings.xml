@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Axypay Connector</string>
+    <string name="listener_description">Meneruskan notifikasi pembayaran dari aplikasi merchant yang kamu pilih ke Axypay.</string>
+</resources>
